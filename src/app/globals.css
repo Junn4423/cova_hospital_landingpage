@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+/* ===== Color System (CSS Variables) ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-teal: #0A7E7E;
+  --primary-teal-dark: #065e5e;
+  --primary-teal-light: #e6f5f5;
+  --secondary-accent: #FFD700;
+  --secondary-accent-dark: #e6c200;
+  --text-dark: #1A1A1A;
+  --text-muted: #4B5563;
+  --text-light: #9CA3AF;
+  --bg-white: #FFFFFF;
+  --bg-alt: #F8F9FA;
+  --border-color: #E2E8F0;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-primary: var(--primary-teal);
+  --color-primary-dark: var(--primary-teal-dark);
+  --color-primary-light: var(--primary-teal-light);
+  --color-accent: var(--secondary-accent);
+  --color-accent-dark: var(--secondary-accent-dark);
+  --color-text-dark: var(--text-dark);
+  --color-text-muted: var(--text-muted);
+  --color-text-light: var(--text-light);
+  --color-bg-white: var(--bg-white);
+  --color-bg-alt: var(--bg-alt);
+  --color-border-color: var(--border-color);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-card: var(--shadow-md);
+  --shadow-elevated: var(--shadow-hover);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== Google Translate - Hide default toolbar ===== */
+.goog-te-banner-frame {
+  display: none !important;
+}
+.goog-te-gadget {
+  font-size: 0 !important;
+}
+.goog-te-gadget .goog-te-combo {
+  font-size: 14px !important;
+  padding: 4px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.goog-te-gadget .goog-te-combo:focus {
+  border-color: var(--primary-teal);
+}
+body {
+  top: 0 !important;
+  position: static !important;
+}
+.skiptranslate {
+  display: none !important;
+}
+#google_translate_element .skiptranslate {
+  display: block !important;
+}
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-teal);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-teal-dark);
+}
+
+/* ===== Section spacing ===== */
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
 }
